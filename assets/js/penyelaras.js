@@ -197,7 +197,7 @@ async function sesiManager(panel, sid) {
       <div class="stat"><div class="num" id="n-pct">0%</div><div class="lbl">Peratus</div></div>
       <div class="stat"><div class="num" style="font-size:1rem;padding-top:8px" id="n-qr"></div><div class="lbl">Status QR murid</div></div>
     </div>
-    <div class="grid grid-2" style="align-items:start;grid-template-columns:minmax(280px,380px) 1fr">
+    <div class="grid grid-2 sesi-grid" style="align-items:start">
       <div class="card">
         <h3>📷 Imbas Kad QR Murid</h3>
         <p class="small muted">Halakan kamera ke kad QR ahli. Kehadiran direkod serta-merta.</p>

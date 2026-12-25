@@ -425,3 +425,15 @@ export function waUrl(no, mesej = "") {
 export const KAEDAH_LALAI = { online: false, resit: true, tunai: true };
 export const kaedahKelab = k => ({ ...KAEDAH_LALAI, ...(k.kaedah || {}) });
 export const bolehFpx = k => !!k.toyyibpayAktif && kaedahKelab(k).online !== false;
+
+// ---------- Label lajur untuk jadual (paparan kad di telefon) ----------
+(function labelJadual() {
+  const run = () => document.querySelectorAll(".table-wrap td:not([data-l])").forEach(td => {
+    const table = td.closest("table"); if (!table) return;
+    let i = 0, p = td; while ((p = p.previousElementSibling)) i += p.colSpan || 1;
+    const th = table.tHead?.rows[0]?.cells[i];
+    td.dataset.l = td.colSpan > 1 ? "" : (th?.textContent || "").trim();
+  });
+  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
+  run();
+})();

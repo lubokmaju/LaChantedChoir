@@ -565,3 +565,36 @@ input[type=time], input[type=datetime-local], input[type=search], input[type=url
   .tabbar::before { top: -1px; }
   .tabbar a.active::after { bottom: 4px; }
 }
+
+/* Susun atur sesi kehadiran & butang panjang di telefon */
+.sesi-grid { grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); }
+@media (max-width: 900px) { .sesi-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .panel-head > .row { width: 100%; }
+  .panel-head .btn { white-space: normal; text-align: center; }
+}
+
+/* =====================================================================
+   TELEFON: jadual jadi kad bertindan + butang terapung lebih kecil
+   ===================================================================== */
+@media (max-width: 640px) {
+  .table-wrap { border: 0; background: transparent; overflow: visible; box-shadow: none !important; }
+  .table-wrap table, .table-wrap tbody { display: block; }
+  .table-wrap thead { display: none; }
+  .table-wrap tr { display: block; background: var(--surface); border: 1px solid rgba(184,145,74,.28); border-radius: 16px; padding: 10px 14px; margin-bottom: 10px; box-shadow: 0 6px 18px rgba(80,60,30,.07); }
+  .table-wrap tbody tr:hover { background: var(--surface); }
+  .table-wrap td { display: flow-root; border: 0; padding: 6px 0 6px 100px; text-align: left !important; white-space: normal !important; min-height: 28px; }
+  .table-wrap td::before { content: attr(data-l); float: left; width: 90px; margin-left: -100px; padding-top: 2px; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); line-height: 1.3; }
+  .table-wrap td[data-l=""] { padding-left: 0; }
+  .table-wrap td[data-l=""]::before { display: none; }
+  .table-wrap td:empty { display: none; }
+  .table-wrap td.empty, .table-wrap td[colspan] { display: block; text-align: center !important; }
+  .table-wrap td .btn { margin: 2px 4px 2px 0; }
+  .table-wrap td:last-child { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 10px; }
+
+  body.has-tabbar { padding-bottom: calc(var(--tabh) + 90px + env(safe-area-inset-bottom)); }
+  .fabs { right: 12px; gap: 10px; }
+  .fab { width: 50px; height: 50px; }
+  .fab-out { width: 42px; height: 42px; }
+  .fab-menu { bottom: 60px; }
+}

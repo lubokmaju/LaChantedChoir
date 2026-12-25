@@ -324,8 +324,8 @@ function bar() {
   const el = document.createElement("div");
   el.id = "demo-bar";
   el.innerHTML = `<style>
-    #demo-bar{position:fixed;left:14px;bottom:calc(var(--tabh,0px) + 18px + env(safe-area-inset-bottom));z-index:96;font:600 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
-    #demo-bar .dtog{background:#211B1D;color:#E2BE78;border:1px solid rgba(226,190,120,.5);border-radius:999px;padding:10px 14px;cursor:pointer;font:700 12.5px inherit;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.25);min-height:44px}
+    #demo-bar{position:fixed;left:10px;bottom:calc(var(--tabh,0px) + 18px + env(safe-area-inset-bottom));z-index:96;font:600 13px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:8px}
+    #demo-bar .dtog{background:#211B1D;color:#E2BE78;border:1px solid rgba(226,190,120,.5);border-radius:999px;padding:8px 12px;opacity:.92;cursor:pointer;font:700 12.5px inherit;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.25);min-height:44px}
     #demo-bar .dpanel{display:none;flex-direction:column;gap:6px;background:#211B1D;color:#f4e9ec;padding:12px;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.3);max-width:240px}
     #demo-bar.open .dpanel{display:flex}
     #demo-bar .dpanel small{color:#cdbfa8;font-weight:500}
