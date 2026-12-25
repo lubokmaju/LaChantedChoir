@@ -1,0 +1,43 @@
+/* Portal Murid & Scan Kehadiran */
+.portal { max-width: 1000px; padding-top: 26px; }
+.p-hero { position: relative; overflow: hidden; border-radius: 26px; padding: 26px; color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center;
+  background: linear-gradient(120deg, var(--brand), var(--coral) 70%, var(--sun)); box-shadow: 0 18px 40px color-mix(in srgb, var(--coral) 28%, transparent); }
+.p-hero h1 { color: #fff; font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 4px 0; }
+.p-hero .p-av { width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.2); padding: 4px; }
+.p-hero .p-av svg { width: 100%; height: 100%; }
+.p-hero .badge { background: rgba(255,255,255,.22); color: #fff; }
+.p-hero::after { content: "♪"; position: absolute; right: -10px; bottom: -60px; font-size: 220px; opacity: .1; line-height: 1; pointer-events: none; }
+.p-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); margin-top: 18px; }
+.p-card { background: var(--surface); border-radius: 22px; padding: 20px; border: 1px solid var(--line); box-shadow: var(--shadow); animation: rise .5s both; }
+.p-card h3 { display: flex; align-items: center; gap: 10px; }
+.p-card h3 .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--pc, var(--brand)); flex: none; }
+.stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; position: relative; }
+.stepper div { text-align: center; font-size: .8rem; font-weight: 600; color: var(--muted); position: relative; padding-top: 46px; }
+.stepper div::before { content: attr(data-n); position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 2px solid var(--line); font-weight: 800; color: var(--muted); z-index: 1; }
+.stepper div::after { content: ""; position: absolute; top: 18px; left: -50%; width: 100%; height: 3px; background: var(--line); }
+.stepper div:first-child::after { display: none; }
+.stepper div.done { color: var(--ink); }
+.stepper div.done::before { content: "✓"; background: var(--ok); border-color: var(--ok); color: #fff; }
+.stepper div.done::after { background: var(--ok); }
+.stepper div.now::before { background: var(--sun); border-color: var(--sun); color: #3a2600; animation: pulse 1.6s infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sun) 50%, transparent); } 50% { box-shadow: 0 0 0 10px transparent; } }
+.idcard { border-radius: 20px; padding: 18px; color: #fff; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center;
+  background: linear-gradient(135deg, #1d1418, var(--brand)); position: relative; overflow: hidden; }
+.idcard::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; right: -70px; top: -90px; background: color-mix(in srgb, var(--sun) 40%, transparent); }
+.idcard .qr { background: #fff; padding: 8px; border-radius: 12px; position: relative; }
+.idcard .qr img, .idcard .qr canvas { display: block; width: 112px; height: 112px; }
+.idcard .no { font-family: monospace; font-size: 1.25rem; font-weight: 800; color: var(--sun); }
+.idcard small { opacity: .8; }
+.amount { font-family: var(--display); font-size: 2.2rem; font-weight: 700; color: var(--brand); line-height: 1; }
+.p-login { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 26px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-lg); margin-top: 10px; }
+.p-login .art { background: #9FD8FF center / cover; min-height: 280px; position: relative; }
+.p-login .art span { position: absolute; left: 16px; bottom: 14px; background: rgba(0,0,0,.45); color: #fff; font-size: .78rem; padding: 4px 10px; border-radius: 999px; }
+.p-login form { padding: 30px; }
+@media (max-width: 760px) { .p-login { grid-template-columns: 1fr; } .p-login .art { min-height: 180px; } .p-hero { grid-template-columns: 1fr; } .p-hero .p-av { width: 72px; height: 72px; } }
+.scan-box { width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto; border-radius: 24px; overflow: hidden; background: #111 center / 60% no-repeat; position: relative; }
+.scan-box::after { content: ""; position: absolute; left: 12%; right: 12%; height: 3px; top: 15%; background: var(--sun); box-shadow: 0 0 18px var(--sun); animation: scanline 2.2s ease-in-out infinite; }
+.scan-box.live::after { display: none; }
+@keyframes scanline { 50% { top: 82%; } }
+.scan-frame { position: absolute; inset: 12%; border: 3px solid rgba(255,255,255,.85); border-radius: 18px; pointer-events: none; }
+
+.p-login { border: 1px solid rgba(184,145,74,.3); }

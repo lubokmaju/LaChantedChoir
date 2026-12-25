@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulasi ToyyibPay</title>
+  <style>
+    body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef3f8;color:#1d2733;display:grid;place-items:center;min-height:100vh;padding:16px;box-sizing:border-box}
+    .box{background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(20,40,70,.15);max-width:420px;width:100%;overflow:hidden}
+    .top{background:linear-gradient(135deg,#1aa260,#0e7c48);color:#fff;padding:18px 20px}
+    .top b{font-size:1.2rem}.top small{display:block;opacity:.85}
+    .tag{display:inline-block;background:#ffcc33;color:#3a2a00;font-weight:700;font-size:.72rem;padding:2px 8px;border-radius:99px;margin-top:6px}
+    .body{padding:20px}.amt{font-size:2rem;font-weight:800;color:#0e7c48}
+    dl{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:.9rem}dt{color:#6b7785}dd{margin:0}
+    select,button{width:100%;padding:12px;border-radius:10px;font:inherit;font-size:16px}
+    select{border:1px solid #cdd6e0;margin:14px 0}
+    button{border:0;cursor:pointer;font-weight:700;margin-top:8px}
+    .ok{background:#1aa260;color:#fff}.no{background:#eef1f4;color:#4b5563}
+    .note{font-size:.78rem;color:#6b7785;margin-top:12px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top"><b>toyyibPay</b><small>Halaman bayaran FPX</small><span class="tag">SIMULASI DEMO — tiada wang sebenar</span></div>
+    <div class="body" id="b">Memuatkan…</div>
+  </div>
+  <script type="module">
+    import { demoBil, demoBayarBil } from "./assets/js/firebase.js";
+    const code = new URLSearchParams(location.search).get("bil") || "";
+    const b = demoBil(code), box = document.getElementById("b");
+    if (!b) box.textContent = "Bil tidak dijumpai.";
+    else {
+      box.innerHTML = `<div class="amt"></div><dl><dt>No. bil</dt><dd id="c"></dd><dt>Untuk</dt><dd>Yuran keahlian kelab koir</dd></dl>
+        <select aria-label="Pilih bank"><option>Maybank2u</option><option>CIMB Clicks</option><option>Bank Islam</option><option>RHB Now</option><option>Bank Rakyat</option></select>
+        <button class="ok" id="y">Bayar (simulasi berjaya)</button><button class="no" id="n">Batal (simulasi gagal)</button>
+        <div class="note">Dalam sistem sebenar, ini ialah halaman ToyyibPay dan ibu bapa log masuk ke perbankan internet.</div>`;
+      box.querySelector(".amt").textContent = "RM " + (b.amaun / 100).toFixed(2);
+      box.querySelector("#c").textContent = code;
+      const go = ok => { demoBayarBil(code, ok); location.href = `portal.html?bayar=1&status_id=${ok ? 1 : 3}&billcode=${encodeURIComponent(code)}`; };
+      document.getElementById("y").onclick = () => go(true);
+      document.getElementById("n").onclick = () => go(false);
+    }
+  </script>
+</body>
+</html>

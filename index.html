@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Kelab Koir (Demo)</title>
+  <meta name="claude:search" content="Demo boleh diuji bagi sistem web kelab koir sekolah yang ceria: slider galeri automatik, bab infografik berselak seperti buku (visi, misi, ahli, pencapaian), Portal Murid untuk status dan bayaran yuran, imbas QR kehadiran, serta page admin dan penyelaras dengan tab di bawah dan butang terapung. Data contoh disimpan dalam browser. Seperti portal kelab atau sistem pengurusan ko-kurikulum.">
+  <meta name="description" content="Laman rasmi kelab koir sekolah: galeri, visi & misi, ahli, pencapaian, hebahan dan pendaftaran.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/laman.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main id="app">
+    <!-- HERO: slider galeri automatik -->
+    <section class="hero hero-slider" id="hero" aria-roledescription="carousel" aria-label="Galeri gambar">
+      <div class="slides" id="slides"><div class="slide base on"></div></div>
+      <div class="container hero-content">
+        <div id="hero-logo"></div>
+        <div class="school" id="hero-school"></div>
+        <h1 id="hero-title"><span class="skeleton" style="display:inline-block;width:320px;height:52px"></span></h1>
+        <p class="lead" id="hero-slogan"></p>
+        <div class="row" id="hero-cta"></div>
+      </div>
+      <div class="slide-cap" id="slide-cap"></div>
+      <div class="slider-ui hidden" id="slider-ui">
+        <div class="container">
+          <button class="sbtn" id="s-prev" aria-label="Gambar sebelum">‹</button>
+          <div class="dots" id="dots"></div>
+          <button class="sbtn" id="s-next" aria-label="Gambar seterusnya">›</button>
+          <button class="sbtn" id="s-pause" aria-label="Jeda slaid">❚❚</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTIK -->
+    <div class="container stats">
+      <div class="grid grid-4">
+        <div class="stat st-a"><div class="num" id="st-ahli">–</div><div class="lbl">Ahli aktif</div></div>
+        <div class="stat st-b"><div class="num" id="st-album">–</div><div class="lbl">Album galeri</div></div>
+        <div class="stat st-c"><div class="num" id="st-capai">–</div><div class="lbl">Pencapaian</div></div>
+        <div class="stat st-d"><div class="num" id="st-acara">–</div><div class="lbl">Acara akan datang</div></div>
+      </div>
+    </div>
+
+    <!-- JELAJAH: jubin bab (buka buku) -->
+    <section class="section" id="jelajah">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Jelajah kelab</span>
+          <h2 style="margin:0">Kenali kami, satu bab demi satu bab</h2>
+          <p class="muted" style="margin:6px 0 0">Klik mana-mana jubin. Halaman akan berselak seperti buku.</p>
+        </div>
+        <div class="bento" id="bento"></div>
+      </div>
+    </section>
+
+    <!-- HEBAHAN -->
+    <section class="section" id="hebahan" style="background:var(--surface);border-block:1px solid var(--line)">
+      <div class="container">
+        <div class="row between section-head">
+          <div>
+            <span class="eyebrow">Terkini</span>
+            <h2 style="margin:0">Hebahan & Buletin</h2>
+          </div>
+          <div class="chips" id="heb-filter">
+            <button class="chip active" data-f="semua">Semua</button>
+            <button class="chip" data-f="pertandingan">Pertandingan</button>
+            <button class="chip" data-f="makluman">Makluman</button>
+            <button class="chip" data-f="buletin">Buletin</button>
+          </div>
+        </div>
+        <div class="grid grid-3" id="heb-list"><div class="skeleton" style="height:220px"></div><div class="skeleton" style="height:220px"></div><div class="skeleton" style="height:220px"></div></div>
+        <div class="center" style="margin-top:20px"><button class="btn ghost hidden" id="heb-more">Lihat lagi</button></div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section class="section" id="galeri-sec">
+      <div class="container">
+        <div class="row between section-head">
+          <div><span class="eyebrow">Kenangan</span><h2 style="margin:0">Galeri Terkini</h2></div>
+          <a class="btn ghost" href="galeri.html">Lihat semua album →</a>
+        </div>
+      </div>
+      <div class="filmstrip hidden" id="filmstrip"><div class="film-track" id="film-track"></div></div>
+      <div class="container">
+        <div class="grid grid-3" id="galeri-preview"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="cta" style="padding-top:0">
+      <div class="container">
+        <div class="cta-card center">
+          <h2 id="cta-title">Jom sertai kami!</h2>
+          <p id="cta-text"></p>
+          <div id="cta-btn"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BUKU: bab berselak -->
+  <div class="book hidden" id="book" role="dialog" aria-modal="true" aria-label="Buku kelab">
+    <div class="book-top">
+      <div class="book-tabs" id="book-tabs" role="tablist"></div>
+      <button class="book-x" id="book-x" aria-label="Tutup buku">✕</button>
+    </div>
+    <div class="book-stage" id="book-stage"></div>
+    <div class="book-nav">
+      <button class="btn light" id="bk-prev">‹ Sebelum</button>
+      <span id="bk-count" class="muted small"></span>
+      <button class="btn" id="bk-next">Seterusnya ›</button>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="assets/js/index.js"></script>
+</body>
+</html>

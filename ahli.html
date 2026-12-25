@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Senarai Ahli</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main id="app" class="container">
+    <div class="page-head">
+      <span class="eyebrow">Ahli Berdaftar</span>
+      <h1>Senarai Ahli</h1>
+      <p>Senarai ahli yang telah disahkan pendaftaran dan bayaran. Hanya nama dan kelas dipaparkan untuk melindungi data peribadi murid.</p>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:22px" id="summary"></div>
+
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Cari nama atau kelas…" aria-label="Cari ahli">
+      <div class="chips" id="tahun-filter"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:70px">Bil</th><th>Nama</th><th>Kelas</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="3"><div class="skeleton"></div></td></tr></tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:12px">Nama anda belum tersenarai? Pendaftaran akan dipaparkan selepas bayaran disahkan oleh penyelaras.</p>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="assets/js/ahli.js"></script>
+</body>
+</html>
