@@ -536,7 +536,7 @@ input[type=time], input[type=datetime-local], input[type=search], input[type=url
 
 /* Tanpa header atas */
 .dash { min-height: calc(100vh - var(--tabh)); }
-.side { top: 0; height: calc(100vh - var(--tabh)); }
+@media (min-width: 901px) { .side { top: 0; height: calc(100vh - var(--tabh)); } }
 .auth-wrap { min-height: calc(100vh - var(--tabh)); }
 .page-head { padding-top: 32px; }
 .hero-slider .container.hero-content { padding-top: 56px; }
